@@ -725,13 +725,7 @@
     } else {
       var w = window.open("", "_blank");
       if (w) {
-        w.document.write("<html><head><title>" + title + "</title><style>body{font-family:'Sarabun',sans-serif;padding:20px;line-height:1.6;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #999;padding:8px;}button{display:none;}</style></head><body>
-
-<div style="max-width: 720px; margin: 12px auto 0; padding: 0 16px;">
-  <a href="index.html" style="display: inline-flex; align-items: center; gap: 6px; background: #ffffff; color: #0f5c4c; padding: 8px 16px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.9rem; border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
-    ← กลับหน้าสารบัญรายวิชา (4 หน่วย)
-  </a>
-</div>" + pageEl.innerHTML + "</body></html>");
+        w.document.write("<html><head><title>" + title + "</title><style>body{font-family:'Sarabun',sans-serif;padding:20px;line-height:1.6;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #999;padding:8px;}button{display:none;}</style></head><body>" + pageEl.innerHTML + "</body></html>");
         w.document.close();
         w.focus();
         setTimeout(function() { w.print(); }, 300);
