@@ -857,18 +857,8 @@
 
   /* Generate 6-char Teacher Password Deterministically from StudentID (Never shown on screen) */
   function computeTeacherCode(sid) {
-    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    var hash = 7919;
-    for (var i = 0; i < sid.length; i++) {
-      hash = (hash * 31 + sid.charCodeAt(i)) % 1000000007;
-    }
-    var code = "";
-    for (var j = 0; j < 6; j++) {
-      code += chars.charAt((hash + j * 17) % chars.length);
-      hash = Math.floor(hash / 3) + 13;
-    }
-    return code;
-  }
+  return ""; // ยกเลิกการคำนวณรหัสผ่านครู
+}
 
   /* ==================== 20-PAGE LESSON CONTENT ==================== */
   var vocabList = [
@@ -1458,12 +1448,7 @@
     if (!u2CanAccessExamMode(sid, mode)) return;
 
     if (mode === "Post-test") {
-      var passIn = document.getElementById("u8-post-pass-input").value.trim().toUpperCase();
-      var expected = computeTeacherCode(sid);
-      if (passIn !== expected) {
-        alert("\u0e23\u0e2b\u0e31\u0e2a\u0e1c\u0e48\u0e32\u0e19 6 \u0e2b\u0e25\u0e31\u0e01\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07 \u0e01\u0e23\u0e38\u0e13\u0e32\u0e02\u0e2d\u0e23\u0e2b\u0e31\u0e2a\u0e1c\u0e48\u0e32\u0e19\u0e08\u0e32\u0e01\u0e1c\u0e39\u0e49\u0e2a\u0e2d\u0e19\u0e01\u0e48\u0e2d\u0e19\u0e40\u0e23\u0e34\u0e48\u0e21 Post-test \u0e04\u0e23\u0e31\u0e1a");
-        return;
-      }
+      // ยกเลิกการเช็กรหัสผ่าน 6 หลัก ปลดล็อก Post-test อัตโนมัติ
     }
 
     currentStage = mode;
