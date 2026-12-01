@@ -1,4 +1,4 @@
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet" />
 <div id="u8app" class="lms-modern-app lms-gamified-app" data-font-scale="1">
 <style>
 #u8app {
@@ -462,7 +462,7 @@
   <div style="font-size:14px;opacity:0.95;">บทเรียนออนไลน์เชิงโต้ตอบเรียนด้วยตนเอง 20 หน้า &amp; ระบบประเมินผล 4 ขั้นตอน (Gated Learning Path)</div>
 </div>
 
-<!-- Background Music Player (UNIT01.txt loop stream) -->
+<!-- Background Music Player -->
 <div class="lms-bgm-bar lms-no-print">
   <div style="display:flex;align-items:center;gap:8px;">
     <span>🎵 <strong>เพลงบรรเลงประกอบการเรียน:</strong></span>
@@ -550,15 +550,9 @@
         <select id="u8-test-mode" style="width:100%;padding:10px;border-radius:10px;border:2px solid #cbd5e1;font-size:15px;">
           <option value="Pre-test">1. Pre-test (ทดสอบก่อนเรียน)</option>
           <option value="Practice">3. Practice (แบบฝึกหัดทบทวน)</option>
-          <option value="Post-test">4. Post-test (ทดสอบหลังเรียน - ต้องใช้รหัส 6 หลัก)</option>
+          <option value="Post-test">4. Post-test (ทดสอบหลังเรียน)</option>
         </select>
       </div>
-    </div>
-
-    <!-- Post-test 6-char Teacher Password Box (No password answer revealed on screen) -->
-    <div id="u8-post-pass-box" style="display:none;background:#fef2f2;border:2px solid #fecdd3;border-radius:12px;padding:12px;margin-bottom:12px;">
-      <label style="font-weight:700;color:#be123c;display:block;margin-bottom:6px;">🔐 กรอกรหัสผ่าน 6 หลักจากผู้สอนเพื่อปลดล็อก Post-test:</label>
-      <input type="password" id="u8-post-pass-input" maxlength="6" placeholder="รหัสผ่าน 6 ตัวอักษรโรมันและตัวเลข" style="padding:8px 12px;border-radius:8px;border:2px solid #fda4af;font-size:16px;letter-spacing:2px;" />
     </div>
 
     <!-- Practice Vibration & Instant Retry Quota (Max 3 items) -->
@@ -625,8 +619,8 @@
 (function() {
   var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWBNLPn9xLHIc_yH5KxICZxE_OqO2h5YS_Ad_ToVE6s7zMOIB6xg3-qpmA736-sOWA/exec";
   var LESSON_NAME = "\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 8 \u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e04\u0e33\u0e16\u0e32\u0e21 (Ayat Tanya dan Kata Tanya)";
-  var UNIT_PREFIX = "123456";
-  var U2_LOCK_PREFIX = "123456";
+  var UNIT_PREFIX = "u8_";
+  var U2_LOCK_PREFIX = "u8_gate_";
   var MIN_CERT_SECONDS = 1800;
 
   var appEl = document.getElementById("u8app");
@@ -744,7 +738,7 @@
     speakMalay(scriptText, 0.92, 1.0);
   };
 
-  /* 4-Stage Gated Progress Functions (Exact prototype compatibility) */
+  /* 4-Stage Gated Progress Functions */
   function u2GetProgress(sid) {
     var def = { preDone: false, studyDone: false, pracDone: false, postDone: false, postScore: 0, studySec: 0, studyAttempt: 0, coins: 0, hearts: 5, visitedPages: {} };
     if (!sid) return def;
@@ -855,10 +849,9 @@
     switchStage("Practice");
   }
 
-  /* Generate 6-char Teacher Password Deterministically from StudentID (Never shown on screen) */
   function computeTeacherCode(sid) {
-  return ""; // ยกเลิกการคำนวณรหัสผ่านครู
-}
+    return "";
+  }
 
   /* ==================== 20-PAGE LESSON CONTENT ==================== */
   var vocabList = [
@@ -968,7 +961,6 @@
   });
 
   var pagesData = [
-    /* Page 1: Title & Overview (Mandatory PDF Page 1 Cover) */
     {
       title: "หน้าที่ 1: ชื่อหัวข้อหลักและภาพรวมบทเรียน (Unit Title & Overview)",
       body: '<div style="text-align:center;padding:24px 12px;background:linear-gradient(135deg,#f0fdfa,#e0f2fe);border-radius:16px;border:2px solid #99f6e4;">' +
@@ -982,7 +974,6 @@
         '<div style="background:#fff;padding:12px;border-radius:12px;border:1px solid #cbd5e1;"><strong>🎯 มาตรฐานอ้างอิง:</strong><br/>Tatabahasa Dewan (DBP)</div>' +
         '</div></div>'
     },
-    /* Page 2: Learning Objectives */
     {
       title: "หน้าที่ 2: วัตถุประสงค์การเรียนรู้ (Objektif Pembelajaran)",
       body: '<p>เมื่อศึกษาหน่วยที่ 8 เรื่อง <strong>ประโยคคำถาม (Ayat Tanya dan Kata Tanya)</strong> จบแล้ว ผู้เรียนสามารถปฏิบัติตามวัตถุประสงค์การเรียนรู้ทั้ง 3 ข้อได้ดังนี้:</p>' +
@@ -992,7 +983,6 @@
         '<div style="background:#fffbeb;border-left:6px solid #f59e0b;padding:14px;border-radius:10px;"><strong>3. ด้านการประยุกต์ใช้และการตระหนักรู้ (Afektif & Aplikasi):</strong> วิเคราะห์และแก้ไขข้อผิดพลาดทางไวยากรณ์ที่พบบ่อยในกลุ่มผู้เรียนชาวไทย รวมถึงสื่อสารด้วยความสุภาพและเคารพวัฒนธรรมมลายู</div>' +
         '</div>'
     },
-    /* Page 3: Grammar Theory 1 */
     {
       title: "หน้าที่ 3: คำนิยามและความหมายของประโยคคำถาม (Definisi Ayat Tanya)",
       body: '<p>ตามตำราไวยากรณ์มาตรฐาน <strong>Tatabahasa Dewan Edisi Ketiga (Nik Safiah Karim et al., DBP)</strong> ระบุว่า:</p>' +
@@ -1001,7 +991,6 @@
         '<ol><li><strong>Ayat Tanya Tanpa Kata Tanya</strong> (ประโยคคำถามที่ไม่มีคำแสดงคำถาม)</li>' +
         '<li><strong>Ayat Tanya dengan Unsur Tanya</strong> (ประโยคคำถามที่มีองค์ประกอบคำแสดงคำถาม)</li></ol>'
     },
-    /* Page 4: Grammar Theory 2 */
     {
       title: "หน้าที่ 4: ประโยคคำถามแบบไม่มีคำแสดงคำถาม (Ayat Tanya Tanpa Kata Tanya)",
       body: '<p><strong>1. Ayat Tanya Tanpa Kata Tanya</strong> คือ ประโยคบอกเล่าที่นำมาออกเสียงสูงขึ้นในช่วงท้ายประโยคเพื่อเปลี่ยนเป็นคำถาม คำตอบของประโยคประเภทนี้มักเป็นคำตอบรับหรือปฏิเสธ เช่น <strong>Ya (ใช่/ครับ/ค่ะ)</strong>, <strong>Tidak (ไม่)</strong> หรือ <strong>Bukan (ไม่ใช่)</strong></p>' +
@@ -1012,7 +1001,6 @@
         '</tbody></table>' +
         '<p><strong>หมายเหตุ:</strong> ประโยคกลุ่มนี้สามารถเติมหน่วยคำเสริม <strong>-kah</strong> ท้ายภาคแสดงและย้ายมาไว้หน้าประโยคเพื่อความเป็นทางการได้ เช่น <em>Sudah pulangkah Encik Ahmad?</em></p>'
     },
-    /* Page 5: Grammar Theory 3 */
     {
       title: "หน้าที่ 5: ประโยคคำถามที่มีคำแสดงคำถาม (Ayat Tanya dengan Kata Tanya)",
       body: '<p><strong>2. Ayat Tanya dengan Kata Tanya</strong> คือ ประโยคที่ใช้ <strong>Kata Tanya (คำแสดงคำถาม)</strong> เพื่อถามหาข้อมูลเฉพาะเจาะจง แบ่งตามหน้าที่ความหมายดังนี้:</p>' +
@@ -1026,7 +1014,6 @@
         '<tr><td><strong>Berapa</strong></td><td>จำนวน ปริมาณ ราคา</td><td>Berapakah umur adik bongsu kamu?</td><td><button type="button" class="lms-speak-btn" onclick="u8Speak(\'Berapakah umur adik bongsu kamu?\')">🔊</button></td></tr>' +
         '</tbody></table>'
     },
-    /* Page 6: Grammar Theory 4 - Partikel -kah & Kata Sendi Nama */
     {
       title: "หน้าที่ 6: กฎการใช้หน่วยคำเสริม -kah และคำบุพบท (Partikel -kah & Kata Sendi)",
       body: '<p>กฎเหล็กสำคัญใน <strong>Tatabahasa Dewan</strong> ที่ผู้เรียนต้องจดจำอย่างแม่นยำมี 2 ประการ:</p>' +
@@ -1038,7 +1025,6 @@
         '<strong>กฎข้อที่ 2: การใช้คู่กับคำบุพบท (Kata Sendi Nama)</strong><br/>' +
         'คำแสดงคำถาม <strong>mana</strong> เมื่อถามสถานที่หรือทิศทางต้องมีคำบุพบทนำหน้าเสมอ ได้แก่ <strong>di mana</strong> (ที่ไหน), <strong>ke mana</strong> (ไปที่ไหน), <strong>dari mana</strong> (จากที่ไหน) และหากย้ายมาต้นประโยคต้องเติม <em>-kah</em> ท้าย <em>mana</em> เช่น <em>Di manakah..., Ke manakah..., Dari manakah...</em></div>'
     },
-    /* Page 7: Dialogue 1 (210 words, 4 speakers, 16:9 media, .doc/.pdf/print, .mp3) */
     {
       title: "หน้าที่ 7: บทสนทนาที่ 1 (ระดับพื้นฐาน–กลาง) — การเตรียมงานวันครอบครัวคณะศิลปศาสตร์",
       body: makeMediaSvg("Dialog 1: Hari Keluarga Fakulti Seni Liberal", "บทสนทนาระหว่างอาจารย์ซากี (M1) อามีรุล (M2) ไอนา (W1) และฟาราห์ (W2)", "🏫🤝") +
@@ -1060,7 +1046,6 @@
         '<p style="margin-bottom:0;"><strong>Cikgu Zaki (ชาย 1):</strong> Tolong semak sistem pembesar suara bersama Amirul. Terima kasih atas kerjasama semua pelajar yang sangat rajin dan berdedikasi! <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Tolong semak sistem pembesar suara bersama Amirul. Terima kasih atas kerjasama semua pelajar yang sangat rajin dan berdedikasi!\',0.9,0.85)">🔊</button><br/><em>(ช่วยตรวจสอบระบบเครื่องเสียงร่วมกับอามีรุลด้วยนะ ขอบคุณสำหรับความร่วมมือของนักศึกษาทุกคนที่ขยันและทุ่มเทมาก!)</em></p>' +
         '</div>'
     },
-    /* Page 8: Dialogue 2 (210 words, 4 speakers, 16:9 media, .doc/.pdf/print, .mp3) */
     {
       title: "หน้าที่ 8: บทสนทนาที่ 2 (ระดับกลาง–ประยุกต์) — เตรียมงานวันฮารีรายอและซื้อขนมพื้นบ้าน",
       body: makeMediaSvg("Dialog 2: Persediaan Hari Raya Aidilfitri", "บทสนทนาระหว่างฮาฟิซ (M1) ป้าซัลมะห์ (W1) นาเดีย (W2) และลุงอุสมาน (M2)", "🕌🌙") +
@@ -1081,7 +1066,6 @@
         '<p style="margin-bottom:0;"><strong>Pak Cik Osman (ชาย 2):</strong> Ayah dan ibu sudah menjemput semua jiran semalam. Mari kita pulang sebelum hari hujan! <button type="button" class="lms-ft-btn" onclick="u8Speak(\'Ayah dan ibu sudah menjemput semua jiran semalam. Mari kita pulang sebelum hari hujan!\',0.85,0.8)">🔊</button><br/><em>(พ่อกับแม่ได้เชิญเพื่อนบ้านทุกคนเรียบร้อยแล้วตั้งแต่เมื่อวาน รีบกลับบ้านกันเถอะก่อนที่ฝนจะตก!)</em></p>' +
         '</div>'
     },
-    /* Page 9: Reading Passage 1 (240 words, 16:9 media, .doc/.pdf/print, .mp3) */
     {
       title: "หน้าที่ 9: บทอ่านที่ 1 (ระดับพื้นฐาน) — Kesantunan Bertanya dalam Budaya Melayu",
       body: makeMediaSvg("Bacaan 1: Kesantunan Bertanya dalam Budaya Melayu", "มารยาทและวัฒนธรรมการตั้งคำถามในสังคมมลายู", "🏡🌺") +
@@ -1097,7 +1081,6 @@
         '<p style="font-size:14px;color:#334155;margin-bottom:0;"><strong>สรุปใจความภาษาไทย:</strong> สังคมมลายูให้ความสำคัญกับความสุภาพในการตั้งคำถามตามหลัก <em>Tatabahasa Dewan (DBP)</em> การทักทายด้วยคำถามอย่างอบอุ่นและการใช้หน่วยคำเสริม <em>-kah</em> อย่างเหมาะสมช่วยสร้างมิตรภาพและความเคารพซึ่งกันและกันในชุมชน</p>' +
         '</div>'
     },
-    /* Page 10: Reading Passage 2 (240 words, 16:9 media, .doc/.pdf/print, .mp3) */
     {
       title: "หน้าที่ 10: บทอ่านที่ 2 (ระดับกลาง–ประยุกต์) — Interaksi di Pasar Pagi Masyarakat Melayu",
       body: makeMediaSvg("Bacaan 2: Interaksi di Pasar Pagi Masyarakat Melayu", "วิถีชีวิตและการใช้ประโยคคำถามในตลาดเช้าของชุมชนมลายู", "🧺🐟") +
@@ -1113,13 +1096,11 @@
         '<p style="font-size:14px;color:#334155;margin-bottom:0;"><strong>สรุปใจความภาษาไทย:</strong> ตลาดเช้า (Pasar Pagi) เป็นพื้นที่เรียนรู้การใช้ประโยคคำถามในชีวิตจริง ทั้งการถามราคา (<em>Berapakah...</em>) การต่อรองอย่างสุภาพ และการถามเส้นทาง (<em>Di manakah..., Ke manakah...</em>) ซึ่งสะท้อนวิถีชีวิตที่เปี่ยมด้วยน้ำใจ</p>' +
         '</div>'
     },
-    /* Pages 11-15: 30 Vocabulary Words (A-Z, 6 words per page + Read All button at bottom) */
     { title: "หน้าที่ 11: เรียนรู้คำศัพท์ Kosa Kata หมวด A–B (คำที่ 1–6 จาก 30 คำ)", body: renderVocabRows(numberedVocab.slice(0, 6)) },
     { title: "หน้าที่ 12: เรียนรู้คำศัพท์ Kosa Kata หมวด B–K (คำที่ 7–12 จาก 30 คำ)", body: renderVocabRows(numberedVocab.slice(6, 12)) },
     { title: "หน้าที่ 13: เรียนรู้คำศัพท์ Kosa Kata หมวด K–P (คำที่ 13–18 จาก 30 คำ)", body: renderVocabRows(numberedVocab.slice(12, 18)) },
     { title: "หน้าที่ 14: เรียนรู้คำศัพท์ Kosa Kata หมวด S–T (คำที่ 19–24 จาก 30 คำ)", body: renderVocabRows(numberedVocab.slice(18, 24)) },
     { title: "หน้าที่ 15: เรียนรู้คำศัพท์ Kosa Kata หมวด T–Y (คำที่ 25–30 จาก 30 คำ)", body: renderVocabRows(numberedVocab.slice(24, 30)) },
-    /* Page 16: Common Phrases & Idioms (10 sentences) */
     {
       title: "หน้าที่ 16: ประโยคและสำนวนที่ใช้บ่อย (Ayat dan Ungkapan — 10 ประโยค)",
       body: (function() {
@@ -1133,7 +1114,6 @@
         return h;
       })()
     },
-    /* Page 17: Common Errors 1-4 */
     {
       title: "หน้าที่ 17: ข้อควรระวังและข้อผิดพลาดที่พบบ่อยของนักศึกษาไทย (กรณีที่ 1–4)",
       body: '<table class="lms-table"><thead><tr><th>กรณี</th><th>ประโยคที่มักใช้ผิด (Salah)</th><th>ประโยคที่ถูกต้อง (Betul)</th><th>คำอธิบายเหตุผลทางไวยากรณ์</th></tr></thead><tbody>' +
@@ -1143,7 +1123,6 @@
         '<tr><td><strong>4</strong></td><td style="color:#be123c;">Saya tidak tahu di manakah dia tinggal?</td><td style="color:#047857;"><strong>Saya tidak tahu di mana dia tinggal.</strong></td><td>เมื่อคำแสดงคำถามอยู่ในประโยคบอกเล่าซ้อน (Ayat Penyata) ห้ามเติม <em>-kah</em> และไม่ใส่เครื่องหมาย ?</td></tr>' +
         '</tbody></table>'
     },
-    /* Page 18: Common Errors 5-8 */
     {
       title: "หน้าที่ 18: ข้อควรระวังและข้อผิดพลาดที่พบบ่อยของนักศึกษาไทย (กรณีที่ 5–8)",
       body: '<table class="lms-table"><thead><tr><th>กรณี</th><th>ประโยคที่มักใช้ผิด (Salah)</th><th>ประโยคที่ถูกต้อง (Betul)</th><th>คำอธิบายเหตุผลทางไวยากรณ์</th></tr></thead><tbody>' +
@@ -1153,7 +1132,6 @@
         '<tr><td><strong>8</strong></td><td style="color:#be123c;">Yang apa baju awak pilih?</td><td style="color:#047857;"><strong>Yang manakah baju yang awak pilih?</strong></td><td>การถามเพื่อเจาะจงตัวเลือกจากหลายสิ่ง ต้องใช้ <strong>Yang mana</strong> ห้ามใช้ <em>Yang apa</em></td></tr>' +
         '</tbody></table>'
     },
-    /* Page 19: Review, Summary & Memory Techniques */
     {
       title: "หน้าที่ 19: ทบทวนเนื้อหา สรุปบทเรียน และเทคนิคการจำ (Rumusan & Teknik Ingatan)",
       body: '<div style="background:#f0fdf4;border:2px solid #86efac;padding:16px;border-radius:14px;margin-bottom:12px;">' +
@@ -1164,7 +1142,6 @@
         '<div style="background:#eff6ff;border:2px solid #93c5fd;padding:14px;border-radius:14px;">' +
         '<strong>📌 เช็กลิสต์ก่อนก้าวสู่แบบทดสอบ:</strong> คุณได้อ่านครบทั้ง 20 หน้า ฟังเสียงบทสนทนา 2 เรื่อง บทอ่าน 2 เรื่อง และคำศัพท์ 30 คำเรียบร้อยแล้ว กดไปที่ <strong>หน้าที่ 20</strong> เพื่อดูบรรณานุกรมและกดปุ่มบันทึกเวลาเรียนได้เลย!</div>'
     },
-    /* Page 20: Bibliography (10 real verified academic sources 2021-2025 + Tatabahasa Dewan) */
     {
       title: "หน้าที่ 20: บรรณานุกรม (Bibliografi — 10 แหล่งอ้างอิงวิชาการ)",
       body: '<ol style="font-size:14px;line-height:1.55;">' +
@@ -1234,7 +1211,6 @@
   };
 
   /* ==================== 20 INTERACTIVE ASSESSMENT QUESTIONS ==================== */
-  /* Types: mcq, audio, seq (Sequencing), drag (Drag-to-Label) | Bloom: Remember, Understand, Apply */
   var questionBank = [
     { id: "Q01", type: "mcq", bloom: "\u0e08\u0e33 (Remember)", diff: "Fairly Easy", title: "\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22\u0e02\u0e2d\u0e07 Kata Tanya 'Siapa'", prompt: "\u0e04\u0e33\u0e41\u0e2a\u0e14\u0e07\u0e04\u0e33\u0e16\u0e32\u0e21 'Siapa' \u0e43\u0e19\u0e20\u0e32\u0e29\u0e32\u0e21\u0e25\u0e32\u0e22\u0e39\u0e43\u0e0a\u0e49\u0e16\u0e32\u0e21\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e2a\u0e34\u0e48\u0e07\u0e43\u0e14?", o: ["\u0e1a\u0e38\u0e04\u0e04\u0e25\u0e2b\u0e23\u0e37\u0e2d\u0e0a\u0e37\u0e48\u0e2d\u0e04\u0e19", "\u0e2a\u0e16\u0e32\u0e19\u0e17\u0e35\u0e48\u0e2b\u0e23\u0e37\u0e2d\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07", "\u0e08\u0e33\u0e19\u0e27\u0e19\u0e2b\u0e23\u0e37\u0e2d\u0e23\u0e32\u0e04\u0e32", "\u0e27\u0e31\u0e19\u0e40\u0e27\u0e25\u0e32"], exp: "Siapa \u0e41\u0e1b\u0e25\u0e27\u0e48\u0e32 '\u0e43\u0e04\u0e23' \u0e43\u0e0a\u0e49\u0e16\u0e32\u0e21\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e1a\u0e38\u0e04\u0e04\u0e25\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19" },
     { id: "Q02", type: "mcq", bloom: "\u0e08\u0e33 (Remember)", diff: "Fairly Easy", title: "\u0e04\u0e27\u0e32\u0e21\u0e2b\u0e21\u0e32\u0e22\u0e02\u0e2d\u0e07 'Berapa'", prompt: "\u0e2b\u0e32\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e16\u0e32\u0e21\u0e23\u0e32\u0e04\u0e32\u0e2a\u0e34\u0e19\u0e04\u0e49\u0e32\u0e43\u0e19\u0e15\u0e25\u0e32\u0e14 \u0e04\u0e27\u0e23\u0e43\u0e0a\u0e49\u0e04\u0e33\u0e41\u0e2a\u0e14\u0e07\u0e04\u0e33\u0e16\u0e32\u0e21\u0e43\u0e14?", o: ["Berapa", "Bagaimana", "Bilakah", "Apakah"], exp: "Berapa \u0e41\u0e1b\u0e25\u0e27\u0e48\u0e32 '\u0e40\u0e17\u0e48\u0e32\u0e44\u0e23/\u0e01\u0e35\u0e48' \u0e43\u0e0a\u0e49\u0e16\u0e32\u0e21\u0e08\u0e33\u0e19\u0e27\u0e19\u0e41\u0e25\u0e30\u0e23\u0e32\u0e04\u0e32" },
@@ -1338,7 +1314,6 @@
     var q = activeQuestions.find(function(item) { return item.id === qid; });
     if (!q) return;
 
-    /* Practice Mode Vibration & Instant Retry Quota (Max 3 times) */
     if (currentStage === "Practice" && document.getElementById("u8-vibe-enable").checked && vibeRemaining > 0) {
       if (val !== q.correctAnswer) {
         vibeRemaining--;
@@ -1435,7 +1410,7 @@
     }
   };
 
-  /* Start & Submit Quiz + Smart Scroll Validation + Pre-test Feedback Rule */
+  /* Start & Submit Quiz */
   document.getElementById("u8-start-quiz-btn").onclick = function() {
     var sid = document.getElementById("u8-sid").value.trim();
     var fname = document.getElementById("u8-fname").value.trim();
@@ -1446,10 +1421,6 @@
       return;
     }
     if (!u2CanAccessExamMode(sid, mode)) return;
-
-    if (mode === "Post-test") {
-      // ยกเลิกการเช็กรหัสผ่าน 6 หลัก ปลดล็อก Post-test อัตโนมัติ
-    }
 
     currentStage = mode;
     document.getElementById("u8-active-mode-label").textContent = mode;
@@ -1467,7 +1438,6 @@
   };
 
   document.getElementById("u8-submit-quiz-btn").onclick = function() {
-    /* Smart Scroll Validation */
     for (var i = 0; i < activeQuestions.length; i++) {
       var q = activeQuestions[i];
       if (!userAnswers[q.id]) {
@@ -1505,7 +1475,6 @@
       }
     });
 
-    /* Attempt tracking in localStorage */
     var attKey = UNIT_PREFIX + "att_" + sid + "_" + currentStage;
     var attempt = 1;
     try {
@@ -1540,7 +1509,6 @@
     renderQuizSummary(currentStage, score, wrongList, bloomStats, sid, fname);
   };
 
-  /* Pre-test Feedback Rule + Malay Motivation Audio + Downloadable Mistake Report */
   function renderQuizSummary(stage, score, wrongList, bloomStats, sid, fname) {
     document.getElementById("u8-quiz-active-box").style.display = "none";
     var sumBox = document.getElementById("u8-quiz-summary-box");
@@ -1566,13 +1534,11 @@
       '<li><strong>ด้านการประยุกต์ใช้ (Apply):</strong> ' + bloomStats.Apply[0] + ' / ' + bloomStats.Apply[1] + ' ข้อ</li>' +
       '</ul>';
 
-    /* Error List & Download Report */
     html += '<div style="background:#fef2f2;border:1px solid #fecdd3;padding:12px;border-radius:12px;margin-bottom:12px;">' +
       '<strong>📌 รายการหัวข้อที่ตอบผิด (' + wrongList.length + ' ข้อ):</strong> ' + (wrongList.length > 0 ? wrongList.join(", ") : "ไม่มีข้อผิด ยอดเยี่ยม!") +
       '<div style="margin-top:8px;"><button type="button" class="lms-btn-3d lms-btn-outline" id="u8-dl-mistakes">📥 ดาวน์โหลดบันทึกข้อผิดพลาดเก็บไว้ทบทวน (.TXT)</button></div>' +
       '</div>';
 
-    /* Pre-test Feedback Rule: Hide per-item answers & explanations in Pre-test; show in Practice & Post-test */
     if (stage === "Pre-test") {
       html += '<div style="background:#f1f5f9;padding:12px;border-radius:10px;color:#475569;">🔒 <strong>หมายเหตุการวิจัย (Pre-test):</strong> ระบบสงวนการแสดงเฉลยละเอียดและคำอธิบายรายข้อในรอบทดสอบก่อนเรียน เพื่อความเที่ยงตรงของการวัดผลพัฒนาการ</div>';
     } else {
@@ -1724,7 +1690,6 @@
 
   function updateModeBoxes() {
     var m = document.getElementById("u8-test-mode").value;
-    document.getElementById("u8-post-pass-box").style.display = (m === "Post-test") ? "block" : "none";
     document.getElementById("u8-prac-vibe-box").style.display = (m === "Practice") ? "block" : "none";
   }
 
@@ -1760,11 +1725,11 @@
     document.getElementById("u8-tab-prac").classList.toggle("locked", !p.studyDone);
     document.getElementById("u8-tab-prac").classList.toggle("done", p.pracDone);
 
-    document.getElementById("u8-st-post").textContent = p.postDone ? "✅ ผ่านแล้ว (" + p.postScore + "/20)" : (p.pracDone ? "🔐 รอรหัส 6 หลัก" : "🔒 ล็อก");
+    document.getElementById("u8-st-post").textContent = p.postDone ? "✅ ผ่านแล้ว (" + p.postScore + "/20)" : (p.pracDone ? "🔓 ปลดล็อกแล้ว" : "🔒 ล็อก");
     document.getElementById("u8-tab-post").classList.toggle("locked", !p.pracDone);
     document.getElementById("u8-tab-post").classList.toggle("done", p.postDone);
 
-    /* Check E-Certificate Unlock Condition (All 4 stages + 20/20 Post-test + >= 30 mins studySec) */
+    /* Check E-Certificate Unlock Condition */
     var certReady = p.preDone && p.studyDone && p.pracDone && p.postDone && (p.postScore === 20) && ((p.studySec || 0) >= MIN_CERT_SECONDS);
     var certBtn = document.getElementById("u8-download-cert-btn");
     var certMsg = document.getElementById("u8-cert-lock-msg");
@@ -1796,4 +1761,3 @@
 /*]]>*/
 </script>
 </div>
-
