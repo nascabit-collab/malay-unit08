@@ -1,4 +1,3 @@
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet" />
 <div id="u8app" class="lms-modern-app lms-gamified-app" data-font-scale="1">
 <style>
@@ -712,7 +711,7 @@
 <script>
 /*<![CDATA[*/
 (function() {
-  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWBNLPn9xLHIc_yH5KxICZxE_OqO2h5YS_Ad_ToVE6s7zMOIB6xg3-qpmA736-sOWA/exec";
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzE5eSQGo5QoEtJSUcgG1zPqtlKzoO13M7cnt0_SjrwcynDk5BWbaVcliKond1eTYAO/exec";
   var LESSON_NAME = "\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48 8 \u0e1b\u0e23\u0e30\u0e42\u0e22\u0e04\u0e04\u0e33\u0e16\u0e32\u0e21 (Ayat Tanya dan Kata Tanya)";
   var UNIT_NUM = 8;
   var UNIT_PREFIX = "u8_";
@@ -919,6 +918,7 @@
       idx++;
       fetch(SCRIPT_URL, {
         method: "POST",
+        keepalive: true,
         mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(item)
@@ -1854,7 +1854,10 @@
     } catch (e) {}
 
     var prog = u2GetProgress(sid);
-    if (currentStage === "Pre-test") prog.preDone = true;
+    if (currentStage === "Pre-test") {
+      prog.preDone = true;
+      if (prog.preScore === undefined) prog.preScore = score;
+    }
     if (currentStage === "Practice") {
       prog.pracDone = true;
       prog.practiceDone = true;
@@ -2048,6 +2051,7 @@
     var mean = (sum / 14).toFixed(2);
     payload.meanScore = parseFloat(mean);
     payload.scores = scores;
+    payload.ratings = scores;
     sendToSheets(payload);
     document.getElementById("u8-survey-status").textContent = "\u2705 \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e41\u0e1a\u0e1a\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19\u0e40\u0e23\u0e35\u0e22\u0e1a\u0e23\u0e49\u0e2d\u0e22\u0e41\u0e25\u0e49\u0e27 (\u0e04\u0e48\u0e32\u0e40\u0e09\u0e25\u0e35\u0e48\u0e22 Mean Score = " + mean + " / 5.00)";
   };
@@ -2063,11 +2067,14 @@
       submissionId: makeSubmissionId(sid, "CERT"),
       action: "Certificate",
       testType: "Certificate",
+      verifyId: certId,
       certId: certId,
       studentId: sid,
       fullName: fname,
       lesson: LESSON_NAME,
+      preScore: prog.preScore !== undefined ? prog.preScore : "-",
       postScore: prog.bestPostScore,
+      selfStudySec: prog.studySec,
       totalStudySec: prog.studySec
     });
 
